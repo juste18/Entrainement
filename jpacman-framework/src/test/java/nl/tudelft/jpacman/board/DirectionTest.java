@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
  *
  * @author Arie van Deursen
  */
-public class DirectionTest {
+class DirectionTest {
 
     /**
      * Do we get the correct delta when moving north?
@@ -19,5 +19,27 @@ public class DirectionTest {
     void testNorth() {
         Direction north = Direction.valueOf("NORTH");
         assertThat(north.getDeltaY()).isEqualTo(-1);
+        assertThat(north.getDeltaX()).isZero();
+    }
+
+    @Test
+    void testEast(){
+        Direction east = Direction.valueOf("EAST");
+        assertThat(east.getDeltaY()).isZero();
+        assertThat(east.getDeltaX()).isEqualTo(1);
+    }
+
+    @Test
+    void testSouth(){
+        Direction south = Direction.valueOf("SOUTH");
+        assertThat(south.getDeltaY()).isEqualTo(1);
+        assertThat(south.getDeltaX()).isZero();
+    }
+
+    @Test
+    void testWest(){
+        Direction west = Direction.valueOf("WEST");
+        assertThat(west.getDeltaY()).isZero();
+        assertThat(west.getDeltaX()).isEqualTo(-1);
     }
 }
